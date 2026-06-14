@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manousha 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose: #c0415a;
+    --rose-light: #f7d6de;
+    --rose-soft: #fdf0f3;
+    --gold: #c9963a;
+    --gold-light: #f5e6c8;
+    --cream: #fef9f5;
+    --text-dark: #2d1a22;
+    --text-mid: #7a4a58;
+    --text-soft: #b07a8a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* PARTICLES */
+  #canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .hero-label {
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .photo-frame {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 4px solid var(--rose-light);
+    outline: 8px solid rgba(192,65,90,0.08);
+    overflow: hidden;
+    margin: 0 auto 2rem;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+    box-shadow: 0 20px 60px rgba(192,65,90,0.15);
+  }
+
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .photo-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--rose-light), var(--gold-light));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--rose);
+  }
+
+  .photo-placeholder span {
+    font-size: 13px;
+    color: var(--text-soft);
+    font-weight: 500;
+  }
+
+  .hero-name {
+    font-family: 'Scheherazade New', serif;
+    font-size: clamp(3rem, 12vw, 6rem);
+    font-weight: 700;
+    color: var(--rose);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 3.5vw, 1.3rem);
+    color: var(--text-mid);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+    max-width: 380px;
+    line-height: 1.8;
+  }
+
+  .scroll-hint {
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.2s forwards;
+    color: var(--text-soft);
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .scroll-hint .arrow {
+    animation: bounce 1.5s ease infinite;
+    font-size: 20px;
+    color: var(--rose);
+  }
+
+  /* SECTION BASE */
+  .section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 1.5rem;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Scheherazade New', serif;
+    font-size: clamp(1.8rem, 6vw, 2.8rem);
+    color: var(--rose);
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+  }
+
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    border-radius: 2px;
+    margin: 0 auto 2rem;
+  }
+
+  /* MESSAGE CARD */
+  .msg-card {
+    background: #fff;
+    border: 1px solid var(--rose-light);
+    border-radius: 20px;
+    padding: 2rem 1.75rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 40px rgba(192,65,90,0.07);
+    min-height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .msg-card::before {
+    content: '❝';
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    font-size: 48px;
+    color: var(--rose-light);
+    font-family: serif;
+    line-height: 1;
+  }
+
+  .msg-text {
+    font-size: clamp(1.05rem, 3.5vw, 1.2rem);
+    color: var(--text-dark);
+    line-height: 1.9;
+    font-weight: 400;
+    transition: opacity 0.4s ease;
+  }
+
+  .gen-btn {
+    display: block;
+    width: 100%;
+    padding: 1rem 1.5rem;
+    background: var(--rose);
+    color: #fff;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.02em;
+  }
+
+  .gen-btn:hover { background: #a83250; transform: translateY(-2px); }
+  .gen-btn:active { transform: scale(0.98); }
+
+  /* SORRY SECTION */
+  .sorry-box {
+    background: linear-gradient(135deg, #fff5f7, #fffbf0);
+    border: 1px solid var(--rose-light);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 12px 50px rgba(192,65,90,0.08);
+  }
+
+  .sorry-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+    animation: pulse 2s ease infinite;
+  }
+
+  .sorry-text {
+    font-size: clamp(1rem, 3.5vw, 1.15rem);
+    color: var(--text-mid);
+    line-height: 2;
+    font-weight: 400;
+    margin-bottom: 1.25rem;
+  }
+
+  .sorry-text strong {
+    color: var(--rose);
+    font-weight: 700;
+  }
+
+  .sorry-note {
+    font-size: 0.9rem;
+    color: var(--text-soft);
+    font-style: italic;
+    border-top: 1px solid var(--rose-light);
+    padding-top: 1rem;
+    margin-top: 1rem;
+  }
+
+  /* FOOTER */
+  .footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  .footer-heart {
+    font-size: 2rem;
+    animation: pulse 1.5s ease infinite;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-text {
+    font-family: 'Scheherazade New', serif;
+    font-size: 1.4rem;
+    color: var(--rose);
+  }
+
+  .footer-sub {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    margin-top: 0.5rem;
+  }
+
+  /* HOW TO ADD PHOTO */
+  .photo-tip {
+    background: var(--gold-light);
+    border: 1px solid rgba(201,150,58,0.3);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    font-size: 0.88rem;
+    color: #7a5a1a;
+    margin-top: 1.5rem;
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  .photo-tip code {
+    background: rgba(201,150,58,0.2);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.82rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(6px); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.12); }
+  }
+
+  /* REVEAL ON SCROLL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* MOBILE */
+  @media (max-width: 480px) {
+    .photo-frame { width: 180px; height: 180px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-label">إهداء خاص جداً</p>
+
+  <div class="photo-frame" id="photoFrame">
+    <img src="WhatsApp%20Image%202026-05-11%20at%2011.51.05%20PM.jpeg" alt="صورة Manousha" />
+  </div>
+
+  <h1 class="hero-name">Manousha 💕</h1>
+  <p class="hero-sub">إنتي مش بس اسم حلو — إنتي الإحساس اللي بيخلي كل يوم يستاهل</p>
+
+  <div class="scroll-hint">
+    <span>اسكرولي لفوق</span>
+    <span class="arrow">↓</span>
+  </div>
+
+  <div class="photo-tip">
+    💡 الصورة الحالية متوصلة من ملف <code>WhatsApp Image 2026-05-11 at 11.51.05 PM.jpeg</code>
+  </div>
+</section>
+
+<!-- MESSAGES -->
+<section class="section reveal">
+  <p class="section-tag">من القلب</p>
+  <h2 class="section-title">رسايل ليكي يا Manousha</h2>
+  <div class="divider"></div>
+
+  <div class="msg-card">
+    <p class="msg-text" id="msgText">اضغطي الزرار وشوفي إيه اللي في قلبي عشانك ❤️</p>
+  </div>
+
+  <button class="gen-btn" onclick="newMessage()">✨ رسالة جديدة ليكي</button>
+</section>
+
+<!-- SORRY -->
+<section class="section reveal">
+  <p class="section-tag">من غير ما تزعلي</p>
+  <h2 class="section-title">لو في حاجة زعلتك</h2>
+  <div class="divider"></div>
+
+  <div class="sorry-box">
+    <span class="sorry-icon">🤍</span>
+    <p class="sorry-text">
+      يا Manousha، لو حاجة مني زعلتك أو آذتك —<br>
+      <strong>أنا آسف من كل قلبي.</strong><br><br>
+      مش عايزك تشيلي حاجة تقيلة في صدرك بسببي،
+      لأن إنتي تستحقي كل الراحة والهنا في الدنيا دي.
+      <br><br>
+      كل لحظة بتزعلك فيها — بتتعلمني إني أبقى أحسن،
+      وده لأن <strong>إنتي بالنسبالي تستاهلي أحسن حاجة.</strong>
+    </p>
+    <p class="sorry-note">
+      "الزعل بيعدي، والمحبة بتفضل — والنسيان ده رحمة من ربنا 🤍"
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer reveal">
+  <span class="footer-heart">💕</span>
+  <p class="footer-text">دايماً في بالي يا Manousha</p>
+  <p class="footer-sub">صُنع بكل الحب في الدنيا 🌹</p>
+</footer>
+
+<script>
+const messages = [
+  "يا Manousha، إنتي النور اللي بيضوي يومي من أوله لآخره — من غيرك حتى الشمس مش بتبقى كفاية 🌸",
+  "كل ما بفكر فيكي بحس إن في حاجة دافية بتتحرك جوا قلبي — ده إحساس مش هلاقيه غير عندك 💕",
+  "إنتي مش بس حلوة من بره — إنتي حلوة من جوا، وده أنادر حاجة في الدنيا دي يا Manousha 🌷",
+  "لو الدنيا دي فيها جايزة للناس الحلوين — إنتي المفروض تاخديها كل سنة بلا منافسة 🥇",
+  "بقولك إيه يا Manousha؟ حتى لما بتزعلي، بلاقي قلبي لسه بيتكلم عنك بكل الحلاوة 🤍",
+  "إنتي اللي بتخليني أصحى الصبح وأبتسم من غير سبب واضح — وده كتير أوي 🌅",
+  "في ناس بتعدي من حياتك زي الهوا — وفي ناس زيك بتفضل جوا حتى لو مش موجودة 💫",
+  "يا Manousha لو عمري عطاني فرصة إني أختار إيه اللي يحصلي في يومي — هختارك كل مرة 🌹",
+  "بحبك بالطريقة دي الهادية اللي مش فيها ضوضاء — بس في قلبي هي أعلى حاجة سمعتها 🎶",
+  "إنتي غريبة يا Manousha — بتعملي حاجة مش طبيعية في قلبي بمجرد إنك تبتسمي 🌙",
+  "لو الوقت وقف دلوقتي — مش هزعل. لأني عارف إني في الوقت ده كنت بفكر فيكي 💞",
+  "يا بت إنتي ظالمة — حلوة كده ليه؟ ومش بتحسي بيها ليه؟ 😅❤️"
+];
+
+let lastIdx = -1;
+
+function newMessage() {
+  let idx;
+  do { idx = Math.floor(Math.random() * messages.length); } while (idx === lastIdx);
+  lastIdx = idx;
+  const el = document.getElementById('msgText');
+  el.style.opacity = '0';
+  setTimeout(() => {
+    el.textContent = messages[idx];
+    el.style.opacity = '1';
+  }, 300);
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Canvas hearts
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = H + 20;
+    this.size = Math.random() * 14 + 6;
+    this.speed = Math.random() * 0.6 + 0.3;
+    this.opacity = Math.random() * 0.4 + 0.1;
+    this.drift = (Math.random() - 0.5) * 0.5;
+    this.type = Math.random() > 0.4 ? 'heart' : 'circle';
+    this.hue = Math.random() > 0.5 ? '#c0415a' : '#c9963a';
+  }
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = this.opacity;
+    ctx.fillStyle = this.hue;
+    if (this.type === 'heart') {
+      const s = this.size * 0.05;
+      ctx.translate(this.x, this.y);
+      ctx.scale(s, s);
+      ctx.beginPath();
+      ctx.moveTo(0, -5);
+      ctx.bezierCurveTo(0, -10, -10, -10, -10, 0);
+      ctx.bezierCurveTo(-10, 8, 0, 14, 0, 20);
+      ctx.bezierCurveTo(0, 14, 10, 8, 10, 0);
+      ctx.bezierCurveTo(10, -10, 0, -10, 0, -5);
+      ctx.fill();
+    } else {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size * 0.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  update() {
+    this.y -= this.speed;
+    this.x += this.drift;
+    if (this.y < -20) this.reset();
+  }
+}
+
+for (let i = 0; i < 30; i++) {
+  const p = new Particle();
+  p.y = Math.random() * H;
+  particles.push(p);
+}
+
+function animate() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
